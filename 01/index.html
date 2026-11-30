@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco portões entre a IA e a produção · O Porquê #1</title>
+<meta name="description" content="Ouça a edição #1 da newsletter O Porquê, na voz do Leonardo Amaral: o que cada gate da esteira de IA segura, e quanto custa.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<!-- prévia do link no LinkedIn e afins -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="O Porquê">
+<meta property="og:title" content="Cinco portões entre a IA e a produção · O Porquê #1">
+<meta property="og:description" content="Ouça na voz do Leonardo Amaral (5 min).">
+<meta property="og:image" content="https://leonardo-amaral-3.github.io/o-porque/01/capa.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:url" content="https://leonardo-amaral-3.github.io/o-porque/01/">
+<meta property="og:audio" content="https://leonardo-amaral-3.github.io/o-porque/01/audio.mp3">
+<meta property="og:audio:type" content="audio/mpeg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="../"><img src="../logo.svg" alt=""><span class="rotulo">O Porquê</span></a>
+    <span class="rotulo"><b>#01</b> · 8 dez 2026</span>
+  </header>
+
+  <main>
+    <img class="capa" src="capa.jpg" alt="Capa da edição 1: Cinco portões entre a IA e a produção">
+    <h1>Cinco portões entre a IA e a produção</h1>
+    <p class="sub">O que cada gate da minha esteira de IA segura, e quanto me custa. Edição em áudio, na minha voz.</p>
+
+    <section class="player" aria-label="Ouvir a edição">
+      <button class="play" id="play" aria-label="Tocar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icone" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="meta"><span class="rotulo">Ouvir · <span id="dur">5 min</span></span><strong>Na voz do Leonardo</strong></div>
+      <button class="vel" id="vel" aria-label="Velocidade">1×</button>
+      <div class="trilha">
+        <span id="atual">0:00</span>
+        <div class="barra" id="barra" role="slider" tabindex="0" aria-label="Posição do áudio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="feito"></i></div>
+        <span id="total">4:56</span>
+      </div>
+      <audio id="audio" src="audio.mp3" preload="metadata"></audio>
+    </section>
+
+    <div class="acoes">
+      <!-- trocar pelo link do artigo quando sair (8 dez): "Ler no LinkedIn" -->
+      <a class="btn primario" href="https://www.linkedin.com/in/leonardo-almeida-amaral/">Seguir no LinkedIn</a>
+      <a class="btn" href="audio.mp3" download>Baixar MP3</a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <span class="rotulo">Leonardo Amaral · software &amp; AI engineer</span>
+    <a class="rotulo" href="https://www.linkedin.com/in/leonardo-almeida-amaral/">LinkedIn</a>
+  </footer>
+</div>
+<script>
+  const a = document.getElementById('audio'), play = document.getElementById('play'),
+        icone = document.getElementById('icone'), barra = document.getElementById('barra'),
+        feito = document.getElementById('feito'), atual = document.getElementById('atual'),
+        total = document.getElementById('total'), vel = document.getElementById('vel')
+  const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00'
+  const PLAY = 'M8 5v14l11-7z', PAUSA = 'M6 5h4v14H6zM14 5h4v14h-4z'
+  play.onclick = () => a.paused ? a.play() : a.pause()
+  a.onplay = () => { icone.setAttribute('d', PAUSA); play.setAttribute('aria-label', 'Pausar') }
+  a.onpause = () => { icone.setAttribute('d', PLAY); play.setAttribute('aria-label', 'Tocar') }
+  a.onloadedmetadata = () => total.textContent = fmt(a.duration)
+  a.ontimeupdate = () => {
+    const p = a.duration ? (a.currentTime / a.duration) * 100 : 0
+    feito.style.width = p + '%'; atual.textContent = fmt(a.currentTime); barra.setAttribute('aria-valuenow', Math.round(p))
+  }
+  barra.onclick = e => { const r = barra.getBoundingClientRect(); if (a.duration) a.currentTime = ((e.clientX - r.left) / r.width) * a.duration }
+  barra.onkeydown = e => { if (e.key === 'ArrowRight') a.currentTime += 10; if (e.key === 'ArrowLeft') a.currentTime -= 10 }
+  const VELS = [1, 1.25, 1.5, 2]; let v = 0
+  vel.onclick = () => { v = (v + 1) % VELS.length; a.playbackRate = VELS[v]; vel.textContent = VELS[v] + '×' }
+</script>
+</body>
+</html>

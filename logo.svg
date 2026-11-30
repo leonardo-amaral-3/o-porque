@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- O Porquê: o anel do banner do perfil + o ponto dourado (a decisão, com o porquê) -->
+  <defs>
+    <radialGradient id="fundo" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#26262A"/>
+      <stop offset="1" stop-color="#0B0B0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#fundo)"/>
+  <circle cx="150" cy="150" r="92" fill="none" stroke="#F4F2ED" stroke-opacity="0.9" stroke-width="10"/>
+  <text x="150" y="150" text-anchor="middle" dominant-baseline="central"
+        font-family="'Space Grotesk', 'Nimbus Sans', Helvetica, Arial, sans-serif"
+        font-weight="700" font-size="120" fill="#F4F2ED">?</text>
+  <!-- o nó dourado sobre o anel, a 45° -->
+  <circle cx="215.05" cy="84.95" r="19" fill="#D4A72C" stroke="#0B0B0C" stroke-width="7"/>
+</svg>

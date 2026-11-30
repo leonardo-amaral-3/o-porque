@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --preto: #0B0B0C; --grafite: #1C1C1F; --borda: #2a2a2f;
+  --gelo: #F4F2ED; --cinza: #8B8B93; --texto: #d9d7d1;
+  --ouro: #D4A72C;
+  --mono: 'JetBrains Mono', Menlo, Consolas, monospace;
+  --sans: 'Space Grotesk', Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--preto); }
+body {
+  min-height: 100vh; color: var(--gelo); font: 17px/1.6 Helvetica, Arial, sans-serif;
+  background: radial-gradient(ellipse 80% 60% at 75% -10%, #232328 0%, rgba(11,11,12,0) 65%), var(--preto);
+}
+a { color: var(--gelo); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* topo */
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca img { width: 36px; height: 36px; border-radius: 8px; }
+.rotulo { font-family: var(--mono); font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--cinza); }
+.marca .rotulo { color: var(--gelo); }
+.rotulo b { color: var(--ouro); font-weight: 500; }
+
+/* edição */
+.capa { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; display: block; border: 1px solid var(--borda); object-fit: cover; }
+h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 32px 0 12px; text-wrap: balance; }
+.sub { color: var(--texto); font-size: 18px; max-width: 620px; }
+
+/* player */
+.player { margin: 32px 0; background: var(--grafite); border: 1px solid var(--borda); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px 18px; align-items: center; }
+.play { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--ouro); color: var(--preto); cursor: pointer; display: grid; place-items: center; transition: transform .12s; }
+.play:hover { transform: scale(1.05); }
+.play:focus-visible, .vel:focus-visible, .barra:focus-visible { outline: 2px solid var(--gelo); outline-offset: 3px; }
+.play svg { width: 26px; height: 26px; }
+.meta .rotulo { display: block; margin-bottom: 4px; }
+.meta strong { font-family: var(--sans); font-size: 18px; }
+.vel { font-family: var(--mono); font-size: 13px; background: transparent; color: var(--gelo); border: 1px solid var(--borda); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.trilha { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--cinza); }
+.barra { flex: 1; height: 6px; border-radius: 3px; background: var(--borda); position: relative; cursor: pointer; }
+.barra i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 3px; background: var(--ouro); }
+audio { display: none; }
+@media (max-width: 480px) { .player { grid-template-columns: auto 1fr; } .vel { grid-column: 2; justify-self: start; } }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+.btn { display: inline-block; text-decoration: none; font-weight: bold; font-size: 15px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--borda); }
+.btn.primario { background: var(--gelo); color: var(--preto); border-color: var(--gelo); }
+
+/* home */
+.hero { padding: 48px 0 24px; }
+.hero h1 { font-size: clamp(48px, 11vw, 96px); margin: 16px 0; }
+.hero h1 i { font-style: normal; color: var(--ouro); }
+.lista { list-style: none; padding: 0; margin: 40px 0 64px; display: grid; gap: 16px; }
+.lista a { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; text-decoration: none; background: var(--grafite); border: 1px solid var(--borda); border-radius: 14px; padding: 14px; }
+.lista a:hover { border-color: #3a3a40; }
+.lista img { width: 100%; border-radius: 8px; display: block; }
+.lista strong { display: block; font-family: var(--sans); font-size: 22px; line-height: 1.2; margin-top: 6px; }
+@media (max-width: 560px) { .lista a { grid-template-columns: 1fr; } }
+
+.rodape { border-top: 1px solid var(--borda); padding: 28px 0 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rodape a { color: var(--cinza); }
